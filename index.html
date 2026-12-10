@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ana sayfa · Yeditepe Öğrenci ve Proje Portalı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="static/logo.png">
+  <!-- style.css her değiştiğinde ?v= sonundaki sayı artırılır; tarayıcı eski dosyayı kullanmasın -->
+  <link rel="stylesheet" href="static/style.css?v=2">
+</head>
+<body>
+<header class="ust-menu">
+  <div class="ana-kutu">
+    <a class="marka" href="index.html" aria-label="Yeditepe Üniversitesi Öğrenci ve Proje Portalı, ana sayfa">
+      <img class="logo" src="static/logo.png" alt="Yeditepe Üniversitesi">
+      <span class="marka-yazi"><small>Yeditepe Üniversitesi</small><strong>Öğrenci ve Proje Portalı</strong></span>
+    </a>
+    <nav class="ana-menu" aria-label="Ana menü">
+      <a href="index.html" aria-current="page">Ana sayfa</a>
+      <a href="ogrenciler.html" >Öğrenciler</a>
+      <a href="projeler.html" >Projeler</a>
+      <span class="kullanici-kutusu"><a class="kullanici-ismi rol-sekreter" href="profil.html" title="Sekreter · Profilim / şifre değiştir">Demo Kullanıcı</a><form class="cikis-formu" method="post" action="/cikis"><input type="hidden" name="csrf" value="deneme"><button class="yazi-butonu" type="submit">Çıkış</button></form></span>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="karsilama">
+  <svg class="karsilama-tepeler" viewBox="0 0 1400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <ellipse cx="90" cy="150" rx="190" ry="60" fill="#ffffff" fill-opacity="0.06"/>
+    <ellipse cx="270" cy="150" rx="230" ry="95" fill="#ffffff" fill-opacity="0.09"/>
+    <ellipse cx="470" cy="150" rx="210" ry="75" fill="#ffffff" fill-opacity="0.12"/>
+    <ellipse cx="700" cy="150" rx="260" ry="125" fill="#ffffff" fill-opacity="0.06"/>
+    <ellipse cx="930" cy="150" rx="220" ry="80" fill="#ffffff" fill-opacity="0.09"/>
+    <ellipse cx="1130" cy="150" rx="230" ry="100" fill="#ffffff" fill-opacity="0.12"/>
+    <ellipse cx="1310" cy="150" rx="170" ry="55" fill="#ffffff" fill-opacity="0.06"/>
+  </svg>
+  <div class="ana-kutu">
+    <p class="karsilama-ust-yazi">Endüstri Mühendisliği Bölümü</p>
+    <h1>Öğrencilerimiz ve bitirme projelerimiz tek yerde</h1>
+    <p class="karsilama-aciklama">Okuyan öğrencileri ve mezunları, bugün nerede çalıştıklarını görün; geçmiş yılların bitirme projelerini inceleyin.</p>
+    <div class="karsilama-butonlari">
+      <a class="buton buton-acik" href="ogrenciler.html">Öğrencileri keşfet</a>
+      <a class="buton buton-seffaf" href="projeler.html">Projeleri incele</a>
+    </div>
+  </div>
+</section>
+<div class="ana-kutu">
+  <div class="sayi-seridi">
+    <div class="sayi-kutusu"><b>26</b><span>öğrenci profili</span></div>
+    <div class="sayi-kutusu"><b>14</b><span>bitirme projesi</span></div>
+    <div class="sayi-kutusu"><b>2018–2027</b><span>mezuniyet yılları</span></div>
+  </div>
+  <section class="kisim">
+    <div class="kisim-baslik"><div><h2>Öğrencilerimiz şimdi ne yapıyor?</h2>
+    <p>Bir gruba tıklayarak o gruptaki öğrencileri listeleyin.</p></div></div>
+    <div class="durum-cubugu" role="img" aria-label="Öğrencilerin kariyer durumu dağılımı"><div class="cubuk-parca renk-4" style="flex:6" title="Okuyor: 6"></div><div class="cubuk-parca renk-5" style="flex:1" title="Stajyer: 1"></div><div class="cubuk-parca renk-6" style="flex:1" title="Mezun: 1"></div><div class="cubuk-parca renk-1" style="flex:11" title="Çalışıyor: 11"></div><div class="cubuk-parca renk-2" style="flex:3" title="Lisansüstü: 3"></div><div class="cubuk-parca renk-3" style="flex:4" title="Girişimci: 4"></div></div>
+    <div class="durum-listesi"><a class="durum-satiri" href="ogrenciler-ogrenci.html"><span class="nokta renk-4"></span><span><strong>Okuyor</strong><small>%23 · öğrencileri gör</small></span><b>6</b></a><a class="durum-satiri" href="ogrenciler-stajyer.html"><span class="nokta renk-5"></span><span><strong>Stajyer</strong><small>%4 · öğrencileri gör</small></span><b>1</b></a><a class="durum-satiri" href="ogrenciler-mezun.html"><span class="nokta renk-6"></span><span><strong>Mezun</strong><small>%4 · öğrencileri gör</small></span><b>1</b></a><a class="durum-satiri" href="ogrenciler-calisiyor.html"><span class="nokta renk-1"></span><span><strong>Çalışıyor</strong><small>%42 · öğrencileri gör</small></span><b>11</b></a><a class="durum-satiri" href="ogrenciler-lisansustu.html"><span class="nokta renk-2"></span><span><strong>Lisansüstü</strong><small>%12 · öğrencileri gör</small></span><b>3</b></a><a class="durum-satiri" href="ogrenciler-girisimci.html"><span class="nokta renk-3"></span><span><strong>Girişimci</strong><small>%15 · öğrencileri gör</small></span><b>4</b></a></div>
+  </section>
+  <section class="kisim">
+    <div class="kisim-baslik"><div><h2>Son bitirme projeleri</h2>
+    <p>Bölümün en yeni çalışmalarından üçü.</p></div><a class="baglanti" href="projeler.html">Tüm projeler</a></div>
+    <div class="kart-izgarasi"><a class="kart" href="proje-p1.html">
+    <div class="ust-bilgi"><span class="alan">Üretim ve Planlama</span><span class="yil">2024</span></div>
+    <h3>Montaj Hattı Dengeleme ile Çevrim Süresinin Kısaltılması</h3>
+    <p class="kart-ozeti">Zaman etüdü ve öncelik diyagramları temel alınarak darboğaz oluşturan istasyonların iş yükü yeniden yapılandırılacak, böylece operatör bekleme süreleri en aza indirilecektir. Darboğaz Analizi ve Hat Dengeleme: İş elemanlarının belirlenen hedef çevrim süresini aşmayacak şekilde istasyonlara yeniden atanması ve iş istasyonu sayısının optimize edilmesi.</p>
+    <div class="kart-alt"><span class="kisiler">Ceren Başaran, Deniz Gül</span><span class="odul">Yılın en iyi bitirme projesi</span></div>
+  </a><a class="kart" href="proje-p3.html">
+    <div class="ust-bilgi"><span class="alan">Veri Analitiği ve Yöneylem</span><span class="yil">2024</span></div>
+    <h3>Ameliyathane Çizelgeleme için Karma Tamsayılı Model</h3>
+    <p class="kart-ozeti">Ameliyat sürelerini ve ekip kısıtlarını dikkate alan bir çizelgeleme modeli kuruldu. Model, mevcut elle planlamayla karşılaştırıldı.</p>
+    <div class="kart-alt"><span class="kisiler">Berk Özkan, Ela Tuna</span></div>
+  </a><a class="kart" href="proje-p2.html">
+    <div class="ust-bilgi"><span class="alan">Tedarik Zinciri ve Lojistik</span><span class="yil">2023</span></div>
+    <h3>Depo Yerleşimi ve Toplama Rotası Optimizasyonu</h3>
+    <p class="kart-ozeti">Bir dağıtım deposunda ürün yerleşimi ve toplama rotaları yeniden tasarlandı. Hesaplanan yürüme mesafesi belirgin biçimde azaldı.</p>
+    <div class="kart-alt"><span class="kisiler">Naz Eroğlu, Kutay Aydoğan</span></div>
+  </a></div>
+  </section>
+</div>
+
+
+
+
+</main>
+<footer class="alt-bilgi">
+  <div class="ana-kutu">
+    <span>Yeditepe Üniversitesi · <span>Endüstri Mühendisliği</span> Bölümü</span>
+    <span>Bu sayfadaki öğrenci ve proje kayıtları örnek verilerdir.</span>
+  </div>
+</footer>
+<script>
+  // Zorunlu alanların etiketine * koyar: alan zorunlu olduğu sürece etiketin sonunda * görünür.
+  // Bazı alanlar sonradan zorunlu olur (ör. staj bilgisi yazılmaya başlanınca kurum, birim ve aylar);
+  // * da o an çıkar, zorunluluk kalkınca kaybolur. Bu yüzden şablonlarda etiketlere elle * yazılmaz.
+  // İşaret kutuları ve seçim düğmeleri (checkbox / radio) hariçtir.
+  function yildizlariGuncelle() {
+    var etiketler = document.querySelectorAll('label');
+    for (var i = 0; i < etiketler.length; i++) {
+      var etiket = etiketler[i];
+      var alan = etiket.querySelector('input, select, textarea');
+      if (!alan || alan.type === 'checkbox' || alan.type === 'radio' || alan.type === 'hidden') {
+        continue;
+      }
+      // Etiketin yazısı: alandan önceki ilk dolu yazı parçası
+      var yazi = null;
+      for (var j = 0; j < etiket.childNodes.length; j++) {
+        var parca = etiket.childNodes[j];
+        if (parca === alan) {
+          break;
+        }
+        if (parca.nodeType === 3 && parca.textContent.trim() !== '') {
+          yazi = parca;
+          break;
+        }
+      }
+      if (yazi === null) {
+        continue;
+      }
+      // Yıldızsız asıl yazı ilk seferde saklanır
+      if (etiket.getAttribute('data-yazi') === null) {
+        etiket.setAttribute('data-yazi', yazi.textContent.trim());
+      }
+      var yeniYazi = etiket.getAttribute('data-yazi');
+      if (alan.required) {
+        yeniYazi = yeniYazi + ' *';
+      }
+      if (yazi.textContent !== yeniYazi) {
+        yazi.textContent = yeniYazi;
+      }
+    }
+  }
+
+  yildizlariGuncelle();
+  // Bir alanın zorunluluğu sonradan değişince (sayfadaki betikler "required"ı açıp kapatır) * da güncellenir
+  new MutationObserver(yildizlariGuncelle).observe(document.body, { attributes: true, attributeFilter: ['required'], subtree: true });
+</script>
+<script>
+/* ===== Deneme sürümü (Vercel) =====
+   Sunucu olmadığı için formlar gerçekten kaydetmez: gönderilince ilgili sayfaya geçilir
+   ve "kaydedildi" mesajı gösterilir. Veriler kalıcı değildir. */
+(function () {
+  function mesajGoster(yazi) {
+    var kutu = document.createElement('div');
+    kutu.setAttribute('role', 'status');
+    kutu.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;' +
+      'background:#0f7a4a;color:#fff;padding:12px 18px;border-radius:10px;font:600 14px Manrope,system-ui,sans-serif;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:90vw;text-align:center';
+    kutu.innerHTML = yazi + '<br><span style="font-weight:400;opacity:.85;font-size:12px">Deneme sürümü: değişiklikler kalıcı kaydedilmez.</span>';
+    document.body.appendChild(kutu);
+    setTimeout(function () { kutu.remove(); }, 4000);
+  }
+  function sonraGoster(yazi) {
+    try { sessionStorage.setItem('deneme_mesaj', yazi); } catch (e) {}
+  }
+  try {
+    var bekleyen = sessionStorage.getItem('deneme_mesaj');
+    if (bekleyen) { sessionStorage.removeItem('deneme_mesaj'); mesajGoster(bekleyen); }
+  } catch (e) {}
+
+  var buSayfa = location.pathname.split('/').pop() || 'index.html';
+
+  function hedefBul(form, dugme) {
+    var a = form.getAttribute('action') || '';
+    var islemAlani = form.querySelector('input[name="islem"]');
+    var islem = (dugme && dugme.name === 'islem') ? dugme.value : (islemAlani ? islemAlani.value : '');
+    var silme = /silinsin/.test(form.getAttribute('onsubmit') || '');
+    var m;
+    if (a === '/giris') return ['index.html', ''];
+    if (a === '/kayit') return ['kayit-alindi.html', ''];
+    if (a === '/cikis') return ['giris.html', ''];
+    if (a === '/profil') return ['profil.html', 'Şifreniz değiştirildi.'];
+    if (a === '/admin') {
+      if (islem === 'admin_giris') return ['yonetim.html', ''];
+      if (islem === 'admin_cikis') return ['index.html', ''];
+      return ['yonetim.html', 'İşlem yapıldı.'];
+    }
+    if (a === '/ogrenciler/yeni') return ['ogrenciler.html', 'Öğrenci eklendi.'];
+    if (a === '/projeler/yeni') return ['projeler.html', 'Proje eklendi.'];
+    if ((m = a.match(/^\/ogrenciler\/([^\/]+)\/duzenle$/))) {
+      return silme ? ['ogrenciler.html', 'Öğrenci silindi.'] : [buSayfa, 'Değişiklikler kaydedildi.'];
+    }
+    if ((m = a.match(/^\/projeler\/([^\/]+)\/duzenle$/))) return ['proje-' + m[1] + '.html', 'Proje kaydedildi.'];
+    if ((m = a.match(/^\/projeler\/([^\/]+)\/sil$/))) return ['projeler.html', 'Proje silindi.'];
+    if ((m = a.match(/^\/projeler\/([^\/]+)\/pdf-/))) return [buSayfa, 'PDF işlemi yapıldı.'];
+    return [buSayfa, 'Kaydedildi.'];
+  }
+
+  // Arama ve yıl filtresi: sayfadaki kartları tarayıcıda süzer
+  function kartlariSuz(form) {
+    var q = form.querySelector('[name="q"]');
+    var aranan = q ? q.value.toLocaleLowerCase('tr').trim() : '';
+    var yillar = [];
+    var kutular = form.querySelectorAll('input[name="yil"]:checked');
+    for (var i = 0; i < kutular.length; i++) yillar.push(kutular[i].value);
+    var kartlar = document.querySelectorAll('.kart-izgarasi .kart');
+    var gorunen = 0;
+    for (var j = 0; j < kartlar.length; j++) {
+      var yazi = kartlar[j].textContent.toLocaleLowerCase('tr');
+      var uygun = yazi.indexOf(aranan) !== -1;
+      if (uygun && yillar.length) {
+        uygun = yillar.some(function (y) { return yazi.indexOf(y) !== -1; });
+      }
+      kartlar[j].style.display = uygun ? '' : 'none';
+      if (uygun) gorunen++;
+    }
+    var sayi = document.querySelector('.liste-sayisi');
+    if (sayi) {
+      if (!sayi.getAttribute('data-ilk')) sayi.setAttribute('data-ilk', sayi.textContent);
+      sayi.textContent = sayi.getAttribute('data-ilk').replace(/^\d+/, gorunen);
+    }
+    var secici = form.querySelector('details[data-yil-secici]');
+    if (secici) secici.open = false;
+  }
+
+  document.addEventListener('submit', function (olay) {
+    if (olay.defaultPrevented) return;  // "Silinsin mi?" sorusuna Hayır dendiyse
+    var form = olay.target;
+    olay.preventDefault();
+    if ((form.getAttribute('method') || 'get').toLowerCase() === 'get') {
+      kartlariSuz(form);
+      return;
+    }
+    var sonuc = hedefBul(form, olay.submitter);
+    if (sonuc[0] === buSayfa) {
+      if (sonuc[1]) mesajGoster(sonuc[1]);
+      return;
+    }
+    if (sonuc[1]) sonraGoster(sonuc[1]);
+    location.href = sonuc[0];
+  });
+
+  // Yapay zekâ ile PDF özeti sunucu ister; deneme sürümünde örnek yazı döner
+  var asilFetch = window.fetch;
+  window.fetch = function (adres, ayar) {
+    if (adres === '/pdf-ozet') {
+      return Promise.resolve(new Response(JSON.stringify({
+        ozet: 'Deneme sürümü: bu alana PDF’den alınan özet yazılır.',
+        anahtarlar: ['örnek', 'deneme']
+      }), { headers: { 'Content-Type': 'application/json' } }));
+    }
+    return asilFetch.apply(this, arguments);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1546 @@
+/* ============================================================
+   YEDİTEPE ÖĞRENCİ VE PROJE PORTALI - STİL DOSYASI
+   Dosya yolu: static/style.css
+
+   İçindekiler:
+   1. Renkler ve yazı tipleri
+   2. Genel ayarlar
+   3. Ana kutu, üst menü, alt bilgi
+   4. Ana sayfa (karşılama bandı, sayı şeridi, durum dağılımı)
+   5. Kartlar ve küçük parçalar
+   6. Liste sayfaları (başlık, arama, filtre butonları)
+   7. Detay sayfaları
+   8. Ortadaki kutu (giriş, kayıt, hata sayfaları)
+   9. Anketler, özet ve formlar
+   10. Yıl seçici
+   11. Dar ekran ve hareket ayarları
+
+   NOT: Tasarımın birebir aynı kalması için birkaç "gelişmiş" satırı
+   bilerek bıraktım:
+   - env(safe-area-inset-...) : iPhone çentiği için boşluk (bilgisayarda 0)
+   - clamp(...)               : ekran genişliğine göre büyüyen başlıklar
+   - repeat(auto-fit, ...)    : ekran genişliğine göre otomatik sütun sayısı
+   - -webkit-line-clamp       : proje özetini en fazla 3 satırla sınırlar
+   - gap: 1px + arka plan     : sayı şeridindeki ince ayırıcı çizgiler
+   - calc(100vw - 32px)       : yıl seçici penceresi dar ekranda taşmasın
+   ============================================================ */
+
+
+/* ---------- 1. RENKLER VE YAZI TİPLERİ ---------- */
+
+:root {
+  /* Sayfa ve kutu renkleri */
+  --arka-plan: #ffffff;
+  --kutu-zemin: #f4f7fc;
+  --kutu-zemin-koyu: #e8eef8;
+  --yazi-rengi: #0f1b33;
+  --soluk-renk: #55627d;
+  --cizgi-rengi: #d9e1ef;
+
+  /* Mavi tonları */
+  --mavi: #143f8c;
+  --acik-mavi: #e6edfa;
+  --mavi-ustu-yazi: #ffffff;
+
+  /* Ana sayfadaki mavi karşılama bandı */
+  --karsilama-zemin: #143f8c;
+  --karsilama-yazi: #ffffff;
+  --karsilama-koyu: #0f2f6e;
+
+  /* Durum renkleri: 1 Çalışıyor, 2 Lisansüstü, 3 Girişimci, 4 Okuyor */
+  --renk1: #143f8c;
+  --renk1-zemin: #e6edfa;
+  --renk2: #0e7a6b;
+  --renk2-zemin: #def3ee;
+  --renk3: #a35d00;
+  --renk3-zemin: #fdf0d9;
+  --renk4: #6b3fa0;
+  --renk4-zemin: #efe7fa;
+  --renk5: #0b6e99;
+  --renk5-zemin: #dff1f9;
+  --renk6: #8a4b5c;
+  --renk6-zemin: #f6e6ea;
+
+  /* Kırmızı (akademisyen etiketi) */
+  --kirmizi: #a4161a;
+  --kirmizi-zemin: #fbd3cf;
+
+  --golge: 0 8px 24px rgba(15, 27, 51, .08);
+
+  /* Yazı tipleri */
+  --baslik-fontu: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --govde-fontu: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Karanlık mod: cihaz karanlık temadaysa bu renkler kullanılır */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --arka-plan: #0b1426;
+    --kutu-zemin: #111d36;
+    --kutu-zemin-koyu: #17274a;
+    --yazi-rengi: #e8eefb;
+    --soluk-renk: #9aa9c8;
+    --cizgi-rengi: #25365c;
+
+    --mavi: #8db0ff;
+    --acik-mavi: #1a2c55;
+    --mavi-ustu-yazi: #0b1426;
+
+    --karsilama-zemin: #12306b;
+
+    --renk1: #8db0ff;
+    --renk1-zemin: #1a2c55;
+    --renk2: #5fd3bf;
+    --renk2-zemin: #123a37;
+    --renk3: #f2b45a;
+    --renk3-zemin: #3c2c10;
+    --renk4: #c7a8f5;
+    --renk4-zemin: #2d1f47;
+    --renk5: #72c6ee;
+    --renk5-zemin: #0f3245;
+    --renk6: #eaa6b7;
+    --renk6-zemin: #3d1f28;
+
+    --kirmizi: #ff9f98;
+    --kirmizi-zemin: #5a1d1d;
+
+    --golge: 0 8px 24px rgba(0, 0, 0, .35);
+
+    color-scheme: dark;
+  }
+}
+
+
+/* ---------- 2. GENEL AYARLAR ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--arka-plan);
+  color: var(--yazi-rengi);
+  font-family: var(--govde-fontu);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* iPhone çentiğinin arkasındaki üst boşluğu boyar. Bilgisayarda yüksekliği 0'dır, görünmez. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--arka-plan);
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--baslik-fontu);
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mavi);
+  outline-offset: 2px;
+}
+
+/* Sık kullanılan küçük yardımcılar */
+.soluk-yazi {
+  color: var(--soluk-renk);
+}
+
+.kucuk-yazi {
+  font-size: 13px;
+}
+
+.ust-bosluk {
+  margin-top: 18px;
+}
+
+.liste-alt-bosluk {
+  padding-bottom: 64px;
+}
+
+.baglanti {
+  color: var(--mavi);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.baglanti:hover {
+  text-decoration: underline;
+}
+
+/* Düğme gibi görünmeyen, yazı şeklinde buton (örn. "Sil") */
+.yazi-butonu {
+  background: none;
+  border: 0;
+  color: var(--mavi);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+.yazi-butonu:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 3. ANA KUTU, ÜST MENÜ, ALT BİLGİ ---------- */
+
+/* Sayfa içeriğini ortalayan ana kutu */
+.ana-kutu {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  /* En az 16px boşluk; iPhone'da kenar çentiği varsa daha fazla */
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Üst menü: sayfa kaydırılsa da üstte kalır */
+.ust-menu {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--arka-plan);
+  border-bottom: 1px solid var(--cizgi-rengi);
+}
+
+.ust-menu .ana-kutu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Logo ve okul adı */
+.marka {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--yazi-rengi);
+}
+
+.logo {
+  height: 46px;
+  width: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.marka-yazi {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.marka-yazi small {
+  font-size: 12px;
+  color: var(--soluk-renk);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.marka-yazi strong {
+  font-family: var(--baslik-fontu);
+  font-size: 18px;
+}
+
+/* Menü bağlantıları */
+.ana-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ana-menu a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--soluk-renk);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.ana-menu a:hover {
+  background: var(--kutu-zemin);
+  color: var(--yazi-rengi);
+}
+
+/* Açık olan sayfanın menü bağlantısı */
+.ana-menu a[aria-current="page"] {
+  background: var(--acik-mavi);
+  color: var(--mavi);
+}
+
+/* Menüdeki "Ad Soyad · Çıkış" kutusu */
+.kullanici-kutusu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+.kullanici-kutusu span {
+  white-space: nowrap;
+}
+
+/* Kullanıcının adı; rolü ismin etrafındaki renk gösterir */
+.kullanici-ismi {
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--acik-mavi);
+  color: var(--mavi);
+}
+
+.kullanici-ismi.rol-akademisyen {
+  background: var(--kirmizi-zemin);
+  color: var(--kirmizi);
+}
+
+.kullanici-ismi.rol-sekreter {
+  background: var(--renk3-zemin);
+  color: var(--renk3);
+}
+
+/* Sayfanın en altındaki bilgi şeridi */
+.alt-bilgi {
+  margin-top: 72px;
+  border-top: 1px solid var(--cizgi-rengi);
+  background: var(--kutu-zemin);
+}
+
+.alt-bilgi .ana-kutu {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  color: var(--soluk-renk);
+  font-size: 14px;
+}
+
+
+/* ---------- 4. ANA SAYFA ---------- */
+
+/* Mavi karşılama bandı */
+.karsilama {
+  background: var(--karsilama-zemin);
+  color: var(--karsilama-yazi);
+  position: relative;
+  overflow: hidden;
+}
+
+.karsilama .ana-kutu {
+  position: relative;
+  z-index: 1;
+  padding-top: 52px;
+  padding-bottom: 128px;
+}
+
+/* Bandın altındaki tepe şekilleri */
+.karsilama-tepeler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  z-index: 0;
+}
+
+.karsilama-ust-yazi {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+.karsilama h1 {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  margin-top: 14px;
+  max-width: 16ch;
+}
+
+.karsilama-aciklama {
+  margin-top: 16px;
+  max-width: 52ch;
+  font-size: 18px;
+  opacity: .92;
+}
+
+.karsilama-butonlari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Bandın üstüne binen sayı şeridi.
+   Kutuların arasındaki ince çizgiler: kutular arası 1px boşluk bırakılıp arkası çizgi renginde boyanır. */
+.sayi-seridi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1px;
+  background: var(--cizgi-rengi);
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: -64px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--golge);
+}
+
+.sayi-kutusu {
+  background: var(--arka-plan);
+  padding: 22px 24px;
+  min-width: 0;
+}
+
+.sayi-kutusu b {
+  display: block;
+  font-family: var(--baslik-fontu);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--mavi);
+  font-variant-numeric: tabular-nums;
+}
+
+.sayi-kutusu span {
+  color: var(--soluk-renk);
+  font-size: 15px;
+}
+
+/* Ana sayfadaki bölümler ("Öğrencilerimiz şimdi ne yapıyor?" gibi) */
+.kisim {
+  padding-top: 56px;
+  padding-bottom: 8px;
+}
+
+.kisim-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+
+.kisim h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.kisim-baslik p {
+  color: var(--soluk-renk);
+  margin-top: 6px;
+  max-width: 56ch;
+}
+
+/* Kariyer durumu dağılım çubuğu */
+.durum-cubugu {
+  display: flex;
+  gap: 3px;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cubuk-parca {
+  height: 100%;
+  min-width: 6px;
+}
+
+/* Çubuğun altındaki durum listesi */
+.durum-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.durum-satiri {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 12px;
+  background: var(--arka-plan);
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.durum-satiri:hover {
+  border-color: var(--mavi);
+  background: var(--kutu-zemin);
+}
+
+.durum-satiri b {
+  font-family: var(--baslik-fontu);
+  font-size: 1.4rem;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.durum-satiri small {
+  display: block;
+  color: var(--soluk-renk);
+}
+
+.nokta {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Durum renkleri (renk-1 ... renk-6). Hangi durumun hangi rengi aldığını veri dosyası belirler. */
+.cubuk-parca.renk-1,
+.nokta.renk-1 {
+  background: var(--renk1);
+}
+
+.cubuk-parca.renk-2,
+.nokta.renk-2 {
+  background: var(--renk2);
+}
+
+.cubuk-parca.renk-3,
+.nokta.renk-3 {
+  background: var(--renk3);
+}
+
+.cubuk-parca.renk-4,
+.nokta.renk-4 {
+  background: var(--renk4);
+}
+
+.cubuk-parca.renk-5,
+.nokta.renk-5 {
+  background: var(--renk5);
+}
+
+.cubuk-parca.renk-6,
+.nokta.renk-6 {
+  background: var(--renk6);
+}
+
+
+/* ---------- 5. KARTLAR VE KÜÇÜK PARÇALAR ---------- */
+
+/* Kartların dizildiği alan: ekran genişliğine göre sütun sayısı değişir */
+.kart-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 14px;
+  background: var(--kutu-zemin);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+
+.kart:hover {
+  border-color: var(--mavi);
+  transform: translateY(-2px);
+  box-shadow: var(--golge);
+}
+
+.kart h3 {
+  font-size: 1.15rem;
+}
+
+/* Kartın en üstündeki satır: solda alan, sağda yıl */
+.ust-bilgi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.alan {
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--mavi);
+  font-size: 12px;
+}
+
+.yil {
+  color: var(--soluk-renk);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Proje özeti: en fazla 3 satır gösterilir */
+.kart-ozeti {
+  color: var(--soluk-renk);
+  font-size: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Kartın alt satırı: solda ekip, sağda ödül ya da durum */
+.kart-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 14px;
+}
+
+.kisiler {
+  color: var(--soluk-renk);
+  font-size: 14px;
+}
+
+/* Öğrenci kartı */
+.kisi-ust {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.kisi-ust p {
+  font-size: 14px;
+}
+
+/* İsmin baş harflerinin yazıldığı yuvarlak */
+.harf-dairesi {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--acik-mavi);
+  color: var(--mavi);
+  font-family: var(--baslik-fontu);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.kurum {
+  font-weight: 600;
+}
+
+.kart-bilgi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13.5px;
+  color: var(--soluk-renk);
+}
+
+.kart-bilgi b {
+  color: var(--yazi-rengi);
+  font-weight: 700;
+}
+
+/* Renkli durum etiketi (Çalışıyor, Okuyor...) */
+.durum-etiketi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Etiketin başındaki küçük nokta (yazı ile aynı renkte) */
+.durum-etiketi::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.durum-etiketi.renk-1 {
+  background: var(--renk1-zemin);
+  color: var(--renk1);
+}
+
+.durum-etiketi.renk-2 {
+  background: var(--renk2-zemin);
+  color: var(--renk2);
+}
+
+.durum-etiketi.renk-3 {
+  background: var(--renk3-zemin);
+  color: var(--renk3);
+}
+
+.durum-etiketi.renk-4 {
+  background: var(--renk4-zemin);
+  color: var(--renk4);
+}
+
+.durum-etiketi.renk-5 {
+  background: var(--renk5-zemin);
+  color: var(--renk5);
+}
+
+.durum-etiketi.renk-6 {
+  background: var(--renk6-zemin);
+  color: var(--renk6);
+}
+
+/* Proje sayfasındaki yöntem ve araç etiketleri */
+.arac-etiketleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.arac-etiketi {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--kutu-zemin-koyu);
+  color: var(--soluk-renk);
+}
+
+.odul {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--renk3-zemin);
+  color: var(--renk3);
+}
+
+
+/* ---------- 6. LİSTE SAYFALARI ---------- */
+
+.sayfa-basligi {
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+
+.sayfa-basligi h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.sayfa-basligi p {
+  color: var(--soluk-renk);
+  margin-top: 8px;
+  max-width: 58ch;
+}
+
+/* Başlık solda, "Yeni öğrenci ekle" düğmesi sağda dursun diye sayfa-basligi ile birlikte kullanılır */
+.sayfa-basligi-yan-yana {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Arama satırı */
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 12px;
+}
+
+/* Yazı yazılan ve seçim yapılan tüm kutular */
+.girdi-kutusu {
+  height: 46px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 12px;
+  padding: 0 14px;
+  background: var(--arka-plan);
+  color: var(--yazi-rengi);
+  font: inherit;
+  min-width: 0;
+}
+
+.arama-kutusu {
+  flex: 1 1 260px;
+}
+
+select.girdi-kutusu {
+  padding-right: 10px;
+  cursor: pointer;
+}
+
+/* Filtre butonları (Tümü, Çalışıyor, Okuyor...) */
+.filtre-butonlari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+
+.filtre-butonu {
+  display: inline-block;
+  border: 1px solid var(--cizgi-rengi);
+  background: var(--arka-plan);
+  color: var(--yazi-rengi);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.filtre-butonu:hover {
+  border-color: var(--mavi);
+}
+
+/* Seçili filtre butonu */
+.filtre-butonu[aria-current="true"] {
+  background: var(--mavi);
+  border-color: var(--mavi);
+  color: var(--mavi-ustu-yazi);
+}
+
+.liste-sayisi {
+  color: var(--soluk-renk);
+  font-size: 14px;
+  padding-bottom: 16px;
+}
+
+/* Sonuç bulunamayınca çıkan kutu (kart alanının tamamını kaplar) */
+.bos-sonuc {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 16px;
+  border: 1px dashed var(--cizgi-rengi);
+  border-radius: 14px;
+  color: var(--soluk-renk);
+}
+
+.bos-sonuc .buton {
+  margin-top: 16px;
+}
+
+
+/* ---------- 7. DETAY SAYFALARI ---------- */
+
+.detay-kutusu {
+  max-width: 720px;
+  margin: 40px auto 64px;
+  padding: 28px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 18px;
+  background: var(--arka-plan);
+  box-shadow: var(--golge);
+}
+
+.detay-kutusu h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  margin: 8px 0 6px;
+}
+
+.alt-baslik {
+  color: var(--soluk-renk);
+}
+
+/* Sayfanın en üstündeki satır: solda geri bağlantısı, sağda LinkedIn düğmesi */
+.ust-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ust-satir .buton {
+  min-height: 38px;
+  padding: 0 16px;
+}
+
+/* Bilgi kutusu (Şehir, Mezuniyet, Sektör...) */
+.bilgi-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  background: var(--kutu-zemin);
+  border-radius: 12px;
+}
+
+.bilgi-listesi dt {
+  font-size: 12px;
+  color: var(--soluk-renk);
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.bilgi-listesi dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+/* Detay sayfasındaki başlıklı bölümler (Staj, Bitirme projesi...) */
+.icerik-blogu {
+  margin-top: 20px;
+}
+
+.icerik-blogu h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--soluk-renk);
+}
+
+/* Projeye giden büyük bağlantı kutusu */
+.baglanti-kutusu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 12px;
+  background: var(--kutu-zemin);
+  text-decoration: none;
+  color: inherit;
+}
+
+.baglanti-kutusu:hover {
+  border-color: var(--mavi);
+}
+
+.baglanti-kutusu b {
+  font-family: var(--baslik-fontu);
+  font-size: 1.05rem;
+}
+
+/* Proje ekibi */
+.ekip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ekip-uyesi {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cizgi-rengi);
+  background: var(--arka-plan);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Öğrenci sayfası olan ekip üyesi (tıklanabilir) */
+.uye-baglantisi {
+  color: var(--mavi);
+  text-decoration: none;
+}
+
+.uye-baglantisi:hover {
+  border-color: var(--mavi);
+}
+
+
+/* Proje sayfasındaki PDF özeti (dosya yüklenmişse görünür) */
+.pdf-onizleme {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 12px;
+  background: var(--kutu-zemin);
+}
+
+
+/* ---------- 8. ORTADAKİ KUTU (giriş, kayıt, hata sayfaları) ---------- */
+
+.merkez-kutu {
+  max-width: 520px;
+  margin: 56px auto 80px;
+  text-align: center;
+  padding: 36px 28px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 18px;
+  background: var(--kutu-zemin);
+}
+
+.merkez-kutu h1 {
+  font-size: 1.7rem;
+  margin-top: 14px;
+}
+
+.merkez-kutu p {
+  color: var(--soluk-renk);
+  margin-top: 10px;
+}
+
+.merkez-kutu .buton {
+  margin-top: 22px;
+}
+
+.merkez-kutu small {
+  display: block;
+  margin-top: 16px;
+  color: var(--soluk-renk);
+  font-size: 13px;
+}
+
+/* Giriş ve kayıt formu */
+.giris-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.giris-formu .buton {
+  justify-content: center;
+}
+
+/* Şifre kutusu: sağ içinde şifreyi gösteren / gizleyen göz düğmesi */
+.sifre-kutusu {
+  position: relative;
+}
+
+.sifre-kutusu .girdi-kutusu {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.sifre-goz {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--soluk-renk);
+  cursor: pointer;
+}
+
+.sifre-goz:hover {
+  color: var(--mavi);
+}
+
+
+/* ---------- BUTONLAR ---------- */
+
+.buton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.buton-mavi {
+  background: var(--mavi);
+  color: var(--mavi-ustu-yazi);
+}
+
+/* Mavi bandın üstündeki beyaz düğme */
+.buton-acik {
+  background: var(--karsilama-yazi);
+  color: var(--karsilama-koyu);
+}
+
+.buton-acik:hover {
+  opacity: .92;
+}
+
+/* Mavi bandın üstündeki içi boş düğme */
+.buton-seffaf {
+  border-color: rgba(255, 255, 255, .55);
+  color: var(--karsilama-yazi);
+  background: transparent;
+}
+
+.buton-seffaf:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.buton-cerceveli {
+  background: transparent;
+  border-color: var(--cizgi-rengi);
+  color: var(--yazi-rengi);
+}
+
+/* "Yeni öğrenci ekle" sayfasının alt butonlarında (Kaydet / Vazgeç) çerçeve görünmez.
+   Bu kural, hemen altındaki :hover kuralından ÖNCE kalmalı; böylece Vazgeç'in çerçevesi üzerine gelince çıkar. */
+.form-butonlari .buton {
+  border-color: transparent;
+}
+
+.buton-cerceveli:hover {
+  border-color: var(--mavi);
+}
+
+
+/* ---------- 9. ANKETLER, ÖZET VE FORMLAR ---------- */
+
+/* İşveren anketi kutusu */
+.anket-kutusu {
+  padding: 14px 16px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 12px;
+  background: var(--kutu-zemin);
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Anket kutusunu tek satıra çevirir (anket-kutusu ile birlikte kullanılır): "İşveren · Tarih · Puan   Sil" */
+.satir-formu {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Bir kriterin puan satırı: yazı, çubuk, sayı */
+.puan-satiri {
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) 1fr 24px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.puan-satiri span {
+  min-width: 0;
+}
+
+.puan-satiri b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.puan-cubugu {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--kutu-zemin-koyu);
+  overflow: hidden;
+}
+
+.puan-cubugu i {
+  display: block;
+  height: 100%;
+  background: var(--mavi);
+  border-radius: 4px;
+}
+
+/* "4.2 / 5 genel puan" */
+.genel-puan {
+  font-size: 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.genel-puan b {
+  font-family: var(--baslik-fontu);
+  font-size: 2.2rem;
+  color: var(--mavi);
+  line-height: 1;
+}
+
+/* Öğrenciler sayfasının altındaki özet alanı */
+.ozet-alani {
+  margin-top: 48px;
+  margin-bottom: 64px;
+  padding: 28px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 18px;
+  background: var(--kutu-zemin);
+}
+
+.ozet-alani h2 {
+  font-size: 1.5rem;
+}
+
+.ozet-aciklama {
+  margin-top: 4px;
+}
+
+.ozet-kutulari {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ozet-kutusu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  background: var(--arka-plan);
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.ozet-kutusu b {
+  font-family: var(--baslik-fontu);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: var(--mavi);
+  font-variant-numeric: tabular-nums;
+}
+
+.ozet-kutusu b small {
+  font-size: 1rem;
+  color: var(--soluk-renk);
+  font-weight: 600;
+}
+
+.kriterler {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kriterler h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+/* Uyarı kutuları (başarılı / hata) */
+.uyari {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin: 16px 0 0;
+}
+
+.uyari.basarili {
+  background: var(--renk2-zemin);
+  color: var(--renk2);
+}
+
+.uyari.hata {
+  background: var(--renk3-zemin);
+  color: var(--renk3);
+}
+
+.uyari a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Formlar */
+.form-kutusu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 14px;
+  background: var(--kutu-zemin);
+}
+
+.form-kutusu h4 {
+  margin: 0;
+}
+
+.form-kutusu label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.form-kutusu .girdi-kutusu {
+  width: 100%;
+  font-weight: 400;
+}
+
+.form-kutusu textarea.girdi-kutusu {
+  height: auto;
+  padding: 10px 14px;
+  resize: vertical;
+}
+
+/* Form içindeki butonların kenarlığı yoktur ve sola yaslanır */
+.form-kutusu .buton {
+  align-self: flex-start;
+  border: 0;
+}
+
+/* Dosya seçme kutusu (PDF yükleme) normal kutudan daha az yüksek olmasın diye boşlukla büyür */
+input[type="file"].girdi-kutusu {
+  height: auto;
+  padding: 10px 14px;
+}
+
+/* İşaret kutusu + yazı aynı satırda durur (örn. "Proje özetini PDF'den al") */
+.form-kutusu .onay-satiri {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+}
+
+/* Yan yana sığan form alanları: ekran daraldıkça alt alta iner */
+.alan-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+/* "Yeni öğrenci ekle" sayfasında form bölümlerinin alt alta dizilişi */
+.form-bolumleri {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.form-butonlari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+/* ---------- 10. YIL SEÇİCİ (açılır liste) ---------- */
+
+.yil-secici {
+  position: relative;
+}
+
+/* Kapalıyken görünen kutu: "Tüm yıllar ▾" */
+.yil-secici-dugme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Açılan pencere */
+.yil-secici-kutu {
+  position: absolute;
+  top: 100%;
+  margin-top: 6px;
+  left: 0;
+  z-index: 20;
+  width: 208px;
+  max-width: calc(100vw - 32px); /* dar ekranda ekrandan taşmasın */
+  padding: 12px 14px;
+  background: var(--arka-plan);
+  border: 1px solid var(--cizgi-rengi);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.yil-secici-baslik {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+/* Yıllar çok olursa liste içinde kaydırılır */
+.yil-listesi {
+  max-height: 330px;
+  overflow: auto;
+}
+
+.yil-secenegi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.yil-sayisi {
+  margin-left: auto;
+}
+
+.yil-secici-not {
+  margin: 8px 0 10px;
+}
+
+.yil-secici-alt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.yil-secici-alt .buton {
+  min-height: 38px;
+  padding: 0 18px;
+}
+
+
+/* ---------- 11. DAR EKRAN VE HAREKET AYARLARI ---------- */
+
+/* Telefon gibi dar ekranlar (560px ve altı) */
+@media (max-width: 560px) {
+  .karsilama .ana-kutu {
+    padding-top: 36px;
+    padding-bottom: 112px;
+  }
+
+  .ana-menu a {
+    padding: 8px 12px;
+  }
+
+  .logo {
+    height: 38px;
+  }
+
+  .marka-yazi strong {
+    font-size: 16px;
+  }
+
+  /* Telefonlarda PDF kutusu küçük kalır; yerine "PDF'yi yeni sekmede aç" düğmesi kullanılır */
+  .pdf-onizleme {
+    display: none;
+  }
+}
+
+/* Cihazda "animasyonları azalt" açıksa kayma ve hareketleri kapat */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kart {
+    transition: none;
+  }
+
+  .kart:hover {
+    transform: none;
+  }
+}
+
+/* Menüdeki ad artık profil sayfasına bağlantı; çıkış bir form düğmesi */
+.ana-menu a.kullanici-ismi {
+  padding: 5px 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.kullanici-kutusu .cikis-formu {
+  display: inline;
+  margin: 0;
+}
+
+/* Öğrenciler özetindeki dağılımlar (sektör, sınıf, program...): kriter çubuklarıyla aynı görünüm */
+.dagilim-satiri {
+  grid-template-columns: minmax(130px, 220px) 1fr 64px;
+}
+.dagilim-satiri span small {
+  display: block;
+  font-size: 12px;
+}
+.dagilim-satiri b small {
+  font-weight: 600;
+}
+
+/* Öğrenciler özetindeki "Mezuniyet yılına göre durum" tablosu */
+.tablo-kutusu {
+  overflow-x: auto;
+}
+.yil-tablosu {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.yil-tablosu th,
+.yil-tablosu td {
+  padding: 8px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--cizgi-rengi);
+  white-space: nowrap;
+}
+.yil-tablosu thead th {
+  color: var(--soluk-renk);
+  font-weight: 600;
+  font-size: 13px;
+}
+.yil-tablosu th:first-child {
+  text-align: left;
+}
+.yil-tablosu tbody th {
+  font-weight: 700;
+}
