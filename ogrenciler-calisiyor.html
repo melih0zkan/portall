@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Öğrenciler · Yeditepe Öğrenci ve Proje Portalı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="static/logo.png">
+  <!-- style.css her değiştiğinde ?v= sonundaki sayı artırılır; tarayıcı eski dosyayı kullanmasın -->
+  <link rel="stylesheet" href="static/style.css?v=2">
+</head>
+<body>
+<header class="ust-menu">
+  <div class="ana-kutu">
+    <a class="marka" href="index.html" aria-label="Yeditepe Üniversitesi Öğrenci ve Proje Portalı, ana sayfa">
+      <img class="logo" src="static/logo.png" alt="Yeditepe Üniversitesi">
+      <span class="marka-yazi"><small>Yeditepe Üniversitesi</small><strong>Öğrenci ve Proje Portalı</strong></span>
+    </a>
+    <nav class="ana-menu" aria-label="Ana menü">
+      <a href="index.html" >Ana sayfa</a>
+      <a href="ogrenciler.html" aria-current="page">Öğrenciler</a>
+      <a href="projeler.html" >Projeler</a>
+      <span class="kullanici-kutusu"><a class="kullanici-ismi rol-sekreter" href="profil.html" title="Sekreter · Profilim / şifre değiştir">Demo Kullanıcı</a><form class="cikis-formu" method="post" action="/cikis"><input type="hidden" name="csrf" value="deneme"><button class="yazi-butonu" type="submit">Çıkış</button></form></span>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="ana-kutu">
+  <div class="sayfa-basligi sayfa-basligi-yan-yana">
+    <div><h1>Öğrenciler</h1>
+    <p>Okuyan öğrencilerimizi ve mezunlarımızı isim, şirket veya şehre göre arayın.</p></div>
+    <!--DUZENLE--><a class="buton buton-mavi" href="ogrenci-ekle.html">+ Yeni öğrenci ekle</a><!--/DUZENLE-->
+  </div>
+  
+  <form class="filtreler" method="get" action="/ogrenciler">
+    <input type="hidden" name="durum" value="calisiyor">
+    <input type="hidden" name="sinif" value="all">
+    <input id="q" class="girdi-kutusu arama-kutusu" type="search" name="q" value="" placeholder="İsim, şirket, şehir veya sektör ara" aria-label="Öğrenci ara">
+    <details class="yil-secici" data-yil-secici>
+    <summary class="girdi-kutusu yil-secici-dugme" aria-label="Mezuniyet yılı">
+      <span>Tüm yıllar</span><span aria-hidden="true">▾</span>
+    </summary>
+    <div class="yil-secici-kutu">
+      <strong class="yil-secici-baslik">Mezuniyet yılı</strong>
+      <div class="yil-listesi"><label class="yil-secenegi"><input type="checkbox" name="yil" value="2027" > 2027 <span class="soluk-yazi kucuk-yazi yil-sayisi">0</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2026" > 2026 <span class="soluk-yazi kucuk-yazi yil-sayisi">2</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2024" > 2024 <span class="soluk-yazi kucuk-yazi yil-sayisi">1</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2023" > 2023 <span class="soluk-yazi kucuk-yazi yil-sayisi">1</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2022" > 2022 <span class="soluk-yazi kucuk-yazi yil-sayisi">2</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2021" > 2021 <span class="soluk-yazi kucuk-yazi yil-sayisi">1</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2020" > 2020 <span class="soluk-yazi kucuk-yazi yil-sayisi">1</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2019" > 2019 <span class="soluk-yazi kucuk-yazi yil-sayisi">2</span></label><label class="yil-secenegi"><input type="checkbox" name="yil" value="2018" > 2018 <span class="soluk-yazi kucuk-yazi yil-sayisi">1</span></label></div>
+      <p class="soluk-yazi kucuk-yazi yil-secici-not">Hiçbiri seçili değilse tüm yıllar listelenir.</p>
+      <div class="yil-secici-alt">
+        <button class="buton buton-mavi" type="submit">Uygula</button>
+        <a class="baglanti" href="ogrenciler-calisiyor.html">Temizle</a>
+      </div>
+    </div>
+  </details>
+  <script>
+    // Yıl listesi açıkken dışına tıklanırsa ya da Esc'ye basılırsa kapanır
+    var yilSecici = document.querySelector('details[data-yil-secici]');
+
+    document.addEventListener('click', function (olay) {
+      if (yilSecici.open && !yilSecici.contains(olay.target)) {
+        yilSecici.open = false;
+      }
+    });
+
+    document.addEventListener('keydown', function (olay) {
+      if (olay.key === 'Escape' && yilSecici.open) {
+        yilSecici.open = false;
+        yilSecici.querySelector('summary').focus();
+      }
+    });
+  </script>
+    <button class="buton buton-mavi" type="submit">Ara</button>
+  </form>
+  <div class="filtre-butonlari" role="group" aria-label="Kariyer durumu"><a class="filtre-butonu" href="ogrenciler.html" >Tümü</a><a class="filtre-butonu" href="ogrenciler-ogrenci.html" >Okuyor</a><a class="filtre-butonu" href="ogrenciler-stajyer.html" >Stajyer</a><a class="filtre-butonu" href="ogrenciler-mezun.html" >Mezun</a><a class="filtre-butonu" href="ogrenciler-calisiyor.html" aria-current="true">Çalışıyor</a><a class="filtre-butonu" href="ogrenciler-lisansustu.html" >Lisansüstü</a><a class="filtre-butonu" href="ogrenciler-girisimci.html" >Girişimci</a></div>
+  
+  <p class="liste-sayisi">11 öğrenci listeleniyor</p>
+  <div class="kart-izgarasi"><a class="kart" href="ogrenci-g1.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">CB</span>
+    <div><h3>Ceren Başaran</h3><p class="soluk-yazi">Planlama Uzmanı</p></div>
+  </div>
+  <p class="kurum">Tuzla Otomotiv Parçaları</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>6 ay sonra</b></span><span>Sektör: <b>Otomotiv</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">Kocaeli · 2024 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g3.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">NE</span>
+    <div><h3>Naz Eroğlu</h3><p class="soluk-yazi">Tedarik Zinciri Analisti</p></div>
+  </div>
+  <p class="kurum">Körfez Lojistik</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>2 ay sonra</b></span><span>Sektör: <b>Lojistik</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">İzmir · 2023 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g5.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">HY</span>
+    <div><h3>Hazal Yurt</h3><p class="soluk-yazi">Kalite Mühendisi</p></div>
+  </div>
+  <p class="kurum">Gediz Beyaz Eşya</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>8 ay sonra</b></span><span>Sektör: <b>Beyaz eşya</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">Manisa · 2022 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g6.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">BS</span>
+    <div><h3>Barkın Sevim</h3><p class="soluk-yazi">Yönetim Danışmanı</p></div>
+  </div>
+  <p class="kurum">Pusula Danışmanlık</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>4 ay sonra</b></span><span>Sektör: <b>Danışmanlık</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">İstanbul · 2022 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g8.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">AD</span>
+    <div><h3>Alper Duman</h3><p class="soluk-yazi">Operasyon Müdür Yardımcısı</p></div>
+  </div>
+  <p class="kurum">Çarşı Perakende</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>6 ay sonra</b></span><span>Sektör: <b>Perakende</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">İstanbul · 2021 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g9.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">YT</span>
+    <div><h3>Yağmur Tekin</h3><p class="soluk-yazi">Veri Analisti</p></div>
+  </div>
+  <p class="kurum">Kıyı Bankası</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>8 ay sonra</b></span><span>Sektör: <b>Bankacılık</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">İstanbul · 2020 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g11.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">SU</span>
+    <div><h3>Sevgi Ulaş</h3><p class="soluk-yazi">Süreç İyileştirme Müdürü</p></div>
+  </div>
+  <p class="kurum">Doğu Gıda</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>5 ay sonra</b></span><span>Sektör: <b>Gıda</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">Sakarya · 2019 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g12.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">KB</span>
+    <div><h3>Kaan Bilgin</h3><p class="soluk-yazi">Üretim Planlama Müdürü</p></div>
+  </div>
+  <p class="kurum">Tuzla Otomotiv Parçaları</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>3 ay sonra</b></span><span>Sektör: <b>Otomotiv</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">Kocaeli · 2019 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g13.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">EP</span>
+    <div><h3>Ebru Polat</h3><p class="soluk-yazi">İş Sağlığı ve Güvenliği Uzmanı</p></div>
+  </div>
+  <p class="kurum">Liman Hizmetleri A.Ş.</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>8 ay sonra</b></span><span>Sektör: <b>Lojistik</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">İstanbul · 2018 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g16.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">M</span>
+    <div><h3>MELo</h3><p class="soluk-yazi"></p></div>
+  </div>
+  <p class="kurum"></p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>Mezuniyet ayında</b></span><span>Sektör: <b>—</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">2026 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a><a class="kart" href="ogrenci-g24.html">
+  <div class="kisi-ust">
+    <span class="harf-dairesi" aria-hidden="true">M</span>
+    <div><h3>Meloo</h3><p class="soluk-yazi">IT</p></div>
+  </div>
+  <p class="kurum">Yeditepe Üniversitesi</p>
+  <p class="kart-bilgi"><span>İşe giriş: <b>Mezuniyet ayında</b></span><span>Sektör: <b>Lojistik</b></span></p>
+  <div class="kart-alt"><span class="soluk-yazi">İstanbul · 2026 mezuniyet</span><span class="durum-etiketi renk-1">Çalışıyor</span></div>
+</a></div>
+  <section class="ozet-alani" aria-labelledby="ozet-baslik">
+  <h2 id="ozet-baslik">Özet</h2>
+  <p class="soluk-yazi ozet-aciklama">Yukarıda listelenen 11 öğrenci için hesaplandı.</p>
+  <div class="ozet-kutulari"><div class="ozet-kutusu"><span class="soluk-yazi">Ortalama işe giriş süresi</span><b>4,5 <small>ay</small></b>
+<span class="soluk-yazi kucuk-yazi">Mezuniyetten işe başlamaya, 11 kişi üzerinden</span></div><div class="ozet-kutusu"><span class="soluk-yazi">Staj yaptığı kurumda çalışan</span><b>1 <small>/ 11</small></b>
+<span class="soluk-yazi kucuk-yazi">Stajını yaptığı kurumda işe girenler</span></div></div>
+  <div class="kriterler dagilim"><h3>Çalışanların sektörleri</h3>
+  <p class="soluk-yazi kucuk-yazi">11 çalışan mezun. Yüzde, çalışanlar içindeki payı gösterir.</p>
+  <div class="puan-satiri dagilim-satiri"><span>Lojistik<small class="soluk-yazi">ort. işe giriş 3,3 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Lojistik: 3 kişi, yüzde 27"><i style="width:27.3%"></i></div>
+  <b>3 <small class="soluk-yazi">%27</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Otomotiv<small class="soluk-yazi">ort. işe giriş 4,5 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Otomotiv: 2 kişi, yüzde 18"><i style="width:18.2%"></i></div>
+  <b>2 <small class="soluk-yazi">%18</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Bankacılık<small class="soluk-yazi">ort. işe giriş 8,0 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Bankacılık: 1 kişi, yüzde 9"><i style="width:9.1%"></i></div>
+  <b>1 <small class="soluk-yazi">%9</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Beyaz eşya<small class="soluk-yazi">ort. işe giriş 8,0 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Beyaz eşya: 1 kişi, yüzde 9"><i style="width:9.1%"></i></div>
+  <b>1 <small class="soluk-yazi">%9</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Danışmanlık<small class="soluk-yazi">ort. işe giriş 4,0 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Danışmanlık: 1 kişi, yüzde 9"><i style="width:9.1%"></i></div>
+  <b>1 <small class="soluk-yazi">%9</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Gıda<small class="soluk-yazi">ort. işe giriş 5,0 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Gıda: 1 kişi, yüzde 9"><i style="width:9.1%"></i></div>
+  <b>1 <small class="soluk-yazi">%9</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Perakende<small class="soluk-yazi">ort. işe giriş 6,0 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Perakende: 1 kişi, yüzde 9"><i style="width:9.1%"></i></div>
+  <b>1 <small class="soluk-yazi">%9</small></b>
+</div><div class="puan-satiri dagilim-satiri"><span>Belirtilmemiş<small class="soluk-yazi">ort. işe giriş 0,0 ay</small></span>
+  <div class="puan-cubugu" role="img" aria-label="Belirtilmemiş: 1 kişi, yüzde 9"><i style="width:9.1%"></i></div>
+  <b>1 <small class="soluk-yazi">%9</small></b>
+</div>
+</div>
+</section>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+<footer class="alt-bilgi">
+  <div class="ana-kutu">
+    <span>Yeditepe Üniversitesi · <span>Endüstri Mühendisliği</span> Bölümü</span>
+    <span>Bu sayfadaki öğrenci ve proje kayıtları örnek verilerdir.</span>
+  </div>
+</footer>
+<script>
+  // Zorunlu alanların etiketine * koyar: alan zorunlu olduğu sürece etiketin sonunda * görünür.
+  // Bazı alanlar sonradan zorunlu olur (ör. staj bilgisi yazılmaya başlanınca kurum, birim ve aylar);
+  // * da o an çıkar, zorunluluk kalkınca kaybolur. Bu yüzden şablonlarda etiketlere elle * yazılmaz.
+  // İşaret kutuları ve seçim düğmeleri (checkbox / radio) hariçtir.
+  function yildizlariGuncelle() {
+    var etiketler = document.querySelectorAll('label');
+    for (var i = 0; i < etiketler.length; i++) {
+      var etiket = etiketler[i];
+      var alan = etiket.querySelector('input, select, textarea');
+      if (!alan || alan.type === 'checkbox' || alan.type === 'radio' || alan.type === 'hidden') {
+        continue;
+      }
+      // Etiketin yazısı: alandan önceki ilk dolu yazı parçası
+      var yazi = null;
+      for (var j = 0; j < etiket.childNodes.length; j++) {
+        var parca = etiket.childNodes[j];
+        if (parca === alan) {
+          break;
+        }
+        if (parca.nodeType === 3 && parca.textContent.trim() !== '') {
+          yazi = parca;
+          break;
+        }
+      }
+      if (yazi === null) {
+        continue;
+      }
+      // Yıldızsız asıl yazı ilk seferde saklanır
+      if (etiket.getAttribute('data-yazi') === null) {
+        etiket.setAttribute('data-yazi', yazi.textContent.trim());
+      }
+      var yeniYazi = etiket.getAttribute('data-yazi');
+      if (alan.required) {
+        yeniYazi = yeniYazi + ' *';
+      }
+      if (yazi.textContent !== yeniYazi) {
+        yazi.textContent = yeniYazi;
+      }
+    }
+  }
+
+  yildizlariGuncelle();
+  // Bir alanın zorunluluğu sonradan değişince (sayfadaki betikler "required"ı açıp kapatır) * da güncellenir
+  new MutationObserver(yildizlariGuncelle).observe(document.body, { attributes: true, attributeFilter: ['required'], subtree: true });
+</script>
+<script>
+/* ===== Deneme sürümü (Vercel) =====
+   Sunucu olmadığı için formlar gerçekten kaydetmez: gönderilince ilgili sayfaya geçilir
+   ve "kaydedildi" mesajı gösterilir. Veriler kalıcı değildir. */
+(function () {
+  function mesajGoster(yazi) {
+    var kutu = document.createElement('div');
+    kutu.setAttribute('role', 'status');
+    kutu.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;' +
+      'background:#0f7a4a;color:#fff;padding:12px 18px;border-radius:10px;font:600 14px Manrope,system-ui,sans-serif;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:90vw;text-align:center';
+    kutu.innerHTML = yazi + '<br><span style="font-weight:400;opacity:.85;font-size:12px">Deneme sürümü: değişiklikler kalıcı kaydedilmez.</span>';
+    document.body.appendChild(kutu);
+    setTimeout(function () { kutu.remove(); }, 4000);
+  }
+  function sonraGoster(yazi) {
+    try { sessionStorage.setItem('deneme_mesaj', yazi); } catch (e) {}
+  }
+  try {
+    var bekleyen = sessionStorage.getItem('deneme_mesaj');
+    if (bekleyen) { sessionStorage.removeItem('deneme_mesaj'); mesajGoster(bekleyen); }
+  } catch (e) {}
+
+  var buSayfa = location.pathname.split('/').pop() || 'index.html';
+
+  function hedefBul(form, dugme) {
+    var a = form.getAttribute('action') || '';
+    var islemAlani = form.querySelector('input[name="islem"]');
+    var islem = (dugme && dugme.name === 'islem') ? dugme.value : (islemAlani ? islemAlani.value : '');
+    var silme = /silinsin/.test(form.getAttribute('onsubmit') || '');
+    var m;
+    if (a === '/giris') return ['index.html', ''];
+    if (a === '/kayit') return ['kayit-alindi.html', ''];
+    if (a === '/cikis') return ['giris.html', ''];
+    if (a === '/profil') return ['profil.html', 'Şifreniz değiştirildi.'];
+    if (a === '/admin') {
+      if (islem === 'admin_giris') return ['yonetim.html', ''];
+      if (islem === 'admin_cikis') return ['index.html', ''];
+      return ['yonetim.html', 'İşlem yapıldı.'];
+    }
+    if (a === '/ogrenciler/yeni') return ['ogrenciler.html', 'Öğrenci eklendi.'];
+    if (a === '/projeler/yeni') return ['projeler.html', 'Proje eklendi.'];
+    if ((m = a.match(/^\/ogrenciler\/([^\/]+)\/duzenle$/))) {
+      return silme ? ['ogrenciler.html', 'Öğrenci silindi.'] : [buSayfa, 'Değişiklikler kaydedildi.'];
+    }
+    if ((m = a.match(/^\/projeler\/([^\/]+)\/duzenle$/))) return ['proje-' + m[1] + '.html', 'Proje kaydedildi.'];
+    if ((m = a.match(/^\/projeler\/([^\/]+)\/sil$/))) return ['projeler.html', 'Proje silindi.'];
+    if ((m = a.match(/^\/projeler\/([^\/]+)\/pdf-/))) return [buSayfa, 'PDF işlemi yapıldı.'];
+    return [buSayfa, 'Kaydedildi.'];
+  }
+
+  // Arama ve yıl filtresi: sayfadaki kartları tarayıcıda süzer
+  function kartlariSuz(form) {
+    var q = form.querySelector('[name="q"]');
+    var aranan = q ? q.value.toLocaleLowerCase('tr').trim() : '';
+    var yillar = [];
+    var kutular = form.querySelectorAll('input[name="yil"]:checked');
+    for (var i = 0; i < kutular.length; i++) yillar.push(kutular[i].value);
+    var kartlar = document.querySelectorAll('.kart-izgarasi .kart');
+    var gorunen = 0;
+    for (var j = 0; j < kartlar.length; j++) {
+      var yazi = kartlar[j].textContent.toLocaleLowerCase('tr');
+      var uygun = yazi.indexOf(aranan) !== -1;
+      if (uygun && yillar.length) {
+        uygun = yillar.some(function (y) { return yazi.indexOf(y) !== -1; });
+      }
+      kartlar[j].style.display = uygun ? '' : 'none';
+      if (uygun) gorunen++;
+    }
+    var sayi = document.querySelector('.liste-sayisi');
+    if (sayi) {
+      if (!sayi.getAttribute('data-ilk')) sayi.setAttribute('data-ilk', sayi.textContent);
+      sayi.textContent = sayi.getAttribute('data-ilk').replace(/^\d+/, gorunen);
+    }
+    var secici = form.querySelector('details[data-yil-secici]');
+    if (secici) secici.open = false;
+  }
+
+  document.addEventListener('submit', function (olay) {
+    if (olay.defaultPrevented) return;  // "Silinsin mi?" sorusuna Hayır dendiyse
+    var form = olay.target;
+    olay.preventDefault();
+    if ((form.getAttribute('method') || 'get').toLowerCase() === 'get') {
+      kartlariSuz(form);
+      return;
+    }
+    var sonuc = hedefBul(form, olay.submitter);
+    if (sonuc[0] === buSayfa) {
+      if (sonuc[1]) mesajGoster(sonuc[1]);
+      return;
+    }
+    if (sonuc[1]) sonraGoster(sonuc[1]);
+    location.href = sonuc[0];
+  });
+
+  // Yapay zekâ ile PDF özeti sunucu ister; deneme sürümünde örnek yazı döner
+  var asilFetch = window.fetch;
+  window.fetch = function (adres, ayar) {
+    if (adres === '/pdf-ozet') {
+      return Promise.resolve(new Response(JSON.stringify({
+        ozet: 'Deneme sürümü: bu alana PDF’den alınan özet yazılır.',
+        anahtarlar: ['örnek', 'deneme']
+      }), { headers: { 'Content-Type': 'application/json' } }));
+    }
+    return asilFetch.apply(this, arguments);
+  };
+})();
+</script>
+</body>
+</html>
